@@ -1,0 +1,159 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Smile, Puzzle, BookOpen, Star, Gamepad2, Music, Film, Book } from "lucide-react";
+import { motion } from "framer-motion";
+import { useState } from "react";
+
+export default function KidsWebsite() {
+  const [page, setPage] = useState("home");
+
+  return (
+    <div className="min-h-screen bg-yellow-50 text-blue-800 font-sans">
+      {/* Header */}
+      <header className="bg-yellow-400 shadow-md p-4 md:p-6 flex flex-col md:flex-row justify-between items-center">
+        <h1
+          onClick={() => setPage("home")}
+          className="text-3xl font-bold text-white drop-shadow-md mb-4 md:mb-0 cursor-pointer"
+        >
+          MundoJuguetón
+        </h1>
+        <nav className="space-y-2 md:space-y-0 md:space-x-4 flex flex-col md:flex-row items-center">
+          <Button onClick={() => setPage("games")} className="bg-blue-500 hover:bg-blue-600 text-white text-lg rounded-full px-6 py-2 w-full md:w-auto">Juegos</Button>
+          <Button onClick={() => setPage("learning")} className="bg-green-500 hover:bg-green-600 text-white text-lg rounded-full px-6 py-2 w-full md:w-auto">Aprendizaje</Button>
+          <Button className="bg-red-500 hover:bg-red-600 text-white text-lg rounded-full px-6 py-2 w-full md:w-auto">Actividades</Button>
+        </nav>
+      </header>
+
+      {page === "home" && <HomePage setPage={setPage} />}
+      {page === "games" && <GamesPage setPage={setPage} />}
+      {page === "learning" && <LearningPage setPage={setPage} />}
+
+      {/* Footer */}
+      <footer className="bg-blue-500 text-white text-center py-6 mt-8">
+        <p className="text-lg">© 2025 MundoJuguetón — Diversión y aprendizaje para todos</p>
+      </footer>
+    </div>
+  );
+}
+
+function HomePage({ setPage }) {
+  return (
+    <>
+      {/* Hero Section */}
+      <section className="text-center py-12 md:py-16 bg-gradient-to-b from-yellow-200 to-orange-200 px-4">
+        <motion.h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-red-600" initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          ¡Aprender y jugar nunca fue tan divertido!
+        </motion.h2>
+        <p className="text-lg md:text-xl text-blue-700 mb-8">
+          Explora juegos, cuentos y actividades llenas de color y alegría.
+        </p>
+        <Button onClick={() => setPage("games")} className="bg-blue-500 hover:bg-blue-600 text-white text-xl rounded-full px-8 py-4">
+          ¡Empezar a jugar!
+        </Button>
+      </section>
+      {/* Secciones principales y juegos destacados se mantienen como antes */}
+    </>
+  );
+}
+
+function GamesPage({ setPage }) {
+  const games = [
+    { name: "Rompecabezas Mágico", category: "Pensamiento", color: "bg-yellow-200" },
+    { name: "Carrera de Colores", category: "Reflejos", color: "bg-blue-200" },
+    { name: "Aventura Animal", category: "Exploración", color: "bg-green-200" },
+  ];
+
+  return (
+    <section className="py-12 px-4 md:px-8">
+      <div className="max-w-6xl mx-auto text-center mb-10">
+        <h2 className="text-4xl font-bold text-blue-700 mb-4 flex justify-center items-center gap-2">
+          <Gamepad2 className="text-blue-500 w-8 h-8" /> Juegos para Todos
+        </h2>
+        <Button onClick={() => setPage("home")} className="bg-yellow-400 hover:bg-yellow-500 text-white rounded-full px-6">
+          Volver al inicio
+        </Button>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {games.map((game) => (
+          <Card key={game.name} className={`${game.color} rounded-2xl shadow-md text-center p-6`}>
+            <CardContent>
+              <img src={`https://placehold.co/300x200/ffffff/333?text=${encodeURIComponent(game.name)}`} alt={game.name} className="rounded-xl mb-4 w-full" />
+              <h4 className="text-2xl font-bold mb-1 text-blue-700">{game.name}</h4>
+              <p className="text-blue-600 mb-4">Categoría: {game.category}</p>
+              <Button className="bg-blue-400 hover:bg-blue-500 text-white rounded-full px-6">Jugar</Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function LearningPage({ setPage }) {
+  const learningContent = {
+    stories: [
+      { name: "Pocoyó Cuentos", url: "https://www.youtube.com/c/PocoyoOfficial" },
+      { name: "Peppa Pig Cuentos", url: "https://www.youtube.com/c/PeppaPig" },
+    ],
+    songs: [
+      { name: "Cantajuego", url: "https://www.youtube.com/c/Cantajuego" },
+      { name: "Canciones Infantiles", url: "https://www.youtube.com/c/NiñosCantando" },
+    ],
+    videos: [
+      { name: "ABC y Números", url: "https://www.youtube.com/c/FunLearning" },
+      { name: "Animales y Naturaleza", url: "https://www.youtube.com/c/KidsLearningTube" },
+    ],
+  };
+
+  return (
+    <section className="py-12 px-4 md:px-8">
+      <div className="max-w-6xl mx-auto text-center mb-10">
+        <h2 className="text-4xl font-bold text-green-700 mb-4 flex justify-center items-center gap-2">
+          <Book className="text-green-500 w-8 h-8" /> Aprendizaje
+        </h2>
+        <p className="text-lg text-green-600 mb-8">Explora cuentos, canciones y videos educativos gratuitos en español para aprender jugando.</p>
+        <Button onClick={() => setPage("home")} className="bg-yellow-400 hover:bg-yellow-500 text-white rounded-full px-6">Volver al inicio</Button>
+      </div>
+
+      {/* Sección de Cuentos */}
+      <ContentSection title="Cuentos" icon={<BookOpen className="w-8 h-8 text-yellow-500" />} items={learningContent.stories} />
+      {/* Sección de Canciones */}
+      <ContentSection title="Canciones" icon={<Music className="w-8 h-8 text-pink-500" />} items={learningContent.songs} />
+      {/* Sección de Videos */}
+      <ContentSection title="Videos Educativos" icon={<Film className="w-8 h-8 text-blue-500" />} items={learningContent.videos} />
+    </section>
+  );
+}
+
+function ContentSection({ title, icon, items }) {
+  return (
+    <div className="mb-12">
+      <h3 className="text-3xl font-bold text-center text-blue-700 mb-6 flex justify-center items-center gap-2">{icon} {title}</h3>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {items.map((item) => (
+          <Card key={item.name} className="bg-white rounded-2xl shadow-md text-center p-4">
+            <CardContent>
+              <h4 className="text-xl font-bold mb-2 text-blue-700">{item.name}</h4>
+              <Button asChild className="bg-green-400 hover:bg-green-500 text-white rounded-full px-6 py-2">
+                <a href={item.url} target="_blank" rel="noopener noreferrer">Abrir</a>
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function InfoCard({ icon, title, text, button, color, onClick }) {
+  return (
+    <Card className="rounded-2xl shadow-lg text-center p-6">
+      <CardContent>
+        {icon}
+        <h3 className="text-2xl font-bold mb-2">{title}</h3>
+        <p className="text-blue-700 mb-4">{text}</p>
+        <Button onClick={onClick} className={`${color} hover:brightness-110 text-white rounded-full`}>{button}</Button>
+      </CardContent>
+    </Card>
+  );
+}

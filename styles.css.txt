@@ -1,0 +1,45 @@
+/* styles.css */
+
+/* Fuente divertida y redondeada para todo el sitio */
+body {
+  font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+}
+
+/* Animaciones en botones */
+button {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Tarjetas con efecto hover */
+section .grid > div {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+section .grid > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Encabezados principales con sombra y colores */
+h2, h3 {
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Botones coloridos redondeados extra */
+button {
+  border-radius: 1rem;
+}
+
+/* Gradientes para secciones destacadas */
+#home > div {
+  background: linear-gradient(135deg, #FFEE93, #FFB347);
+}
+#games {
+  background: linear-gradient(135deg, #A3E4DB, #48C9B0);
+}
+#learning {
+  background: linear-gradient(135deg, #D7BDE2, #A569BD);
+}
